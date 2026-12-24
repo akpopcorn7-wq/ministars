@@ -58,31 +58,43 @@ body {
     cursor: pointer;
 }
 
+
 .menu-panel {
-    position: absolute;
-    top: 65px;
-    right: 12px;
+    position: fixed;
+    top: 75px;
+    left: 12px;
+    right: auto;
+
     width: 230px;
     background: rgba(2, 12, 50, 0.98);
     border: 2px solid #00d9ff;
     border-radius: 12px;
     padding: 10px;
+
     display: flex;
     flex-direction: column;
     gap: 7px;
+
     z-index: 20;
 
+    /* Hidden position */
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-15px);
-    transition: 0.3s ease;
+    transform: translateX(-110%);
+
+    /* Smooth left-to-right animation */
+    transition:
+        transform 0.45s ease,
+        opacity 0.35s ease,
+        visibility 0.45s;
 }
 
 .menu-panel.active {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateX(0);
 }
+
 
 .menu-panel button {
     background: transparent;
@@ -148,8 +160,58 @@ body {
     color: #00eaff;
 }
 
-@media (max-width: 400px) {
-    .bundle-card {
-        width: 125px;
-    }
+
+/* LEFT SIDE MENU BUTTON */
+
+.top-bar {
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #063b80;
+    color: #00eaff;
+    border: 2px solid #00d9ff;
+    border-radius: 8px;
+    padding: 9px;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    font-size: 15px;
+    font-weight: bold;
+    line-height: 15px;
+}
+
+/* FEATURED CHARACTERS */
+
+.featured-section {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.featured-section h2 {
+    color: #00eaff;
+    text-shadow: 0 0 10px #008cff;
+}
+
+.character-gallery {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.character-gallery img {
+    width: 42%;
+    max-width: 180px;
+    height: 230px;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    box-shadow: none;
 }
