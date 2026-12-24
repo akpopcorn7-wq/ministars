@@ -1,11 +1,86 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mini Stars</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <header class="top-bar">
+        <h2>⭐ MINI STARS</h2>
+        <button class="menu-btn" onclick="toggleMenu()">⋮</button>
+    </header>
+
+    <nav id="menu" class="menu-panel">
+        <button onclick="goTo('home')">🏠 Home</button>
+        <button onclick="goTo('events')">🎉 Events</button>
+        <button onclick="goTo('news')">📢 News / Notice</button>
+        <button onclick="goTo('updates')">🎮 Game Updates</button>
+        <button onclick="goTo('topup')">💎 Top Up</button>
+        <button onclick="goTo('terms')">📜 Terms & Policies</button>
+        <button onclick="goTo('help')">🎧 Help</button>
+        <button onclick="goTo('about')">⭐ About</button>
+    </nav>
+
+    <main>
+        <section id="home" class="page">
+            <h1>WELCOME TO MINI STARS</h1>
+            <p>PLAY • BATTLE • BE A STAR!</p>
+
+            <h2 class="section-title">OUR BUNDLES</h2>
+
+            <div class="bundle-container">
+                <div class="bundle-card">
+                    <img src="KnightBundle.webp" alt="Knight Bundle">
+                    <h3>Knight Bundle</h3>
+                </div>
+
+                <div class="bundle-card">
+                    <img src="MommyBundle.png" alt="Mommy Bundle">
+                    <h3>Mommy Bundle</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="page">
+            <h2>🎉 Upcoming Events</h2>
+            <p>New events will be announced here.</p>
+        </section>
+
+        <section id="news" class="page">
+            <h2>📢 News / Notice</h2>
+            <p>Latest Mini Stars announcements.</p>
+        </section>
+
+        <section id="updates" class="page">
+            <h2>🎮 Game Updates</h2>
+            <p>Discover the latest game updates.</p>
+        </section>
+
+        <section id="topup" class="page">
+            <h2>💎 Top Up</h2>
+            <p>Top-up information will be available here.</p>
+        </section>
+
+        <section id="terms" class="page">
+            <h2>📜 Terms & Policies</h2>
+            <p>Mini Stars terms and policies.</p>
+        </section>
+
+        <section id="help" class="page">
+            <h2>🎧 Help & Support</h2>
+            <p>Need help? Contact our support team.</p>
+        </section>
+
+        <section id="about" class="page">
+            <h2>⭐ About Mini Stars</h2>
+            <p>Learn more about Mini Stars.</p>
+        </section>
+    </main>
+
     <script src="script.js"></script>
 </body>
 </html>
