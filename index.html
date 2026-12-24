@@ -1,3 +1,4 @@
+```css
 
 .menu-panel {
     position: fixed;
@@ -20,19 +21,19 @@
     /* Hidden position */
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
     transform: translateX(-110%);
 
-    /* Smooth opening and closing */
+    /* Smooth left-to-right animation */
     transition:
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.3s ease,
-        visibility 0.4s;
+        transform 0.45s ease,
+        opacity 0.35s ease,
+        visibility 0.45s;
 }
 
 .menu-panel.active {
     opacity: 1;
     visibility: visible;
-    pointer-events: auto;
     transform: translateX(0);
 }
+
+```
