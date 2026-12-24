@@ -108,24 +108,19 @@ body {
     height: 36px;
 
     display: flex;
-
-    flex-direction: column;
+    flex-direction: row;
 
     justify-content: center;
     align-items: center;
 
-    gap: 5px;
-
-    padding: 5px;
+    gap: 4px;
+    padding: 4px;
 
     background: #063b80;
-
     border: 1px solid #00d9ff;
-
     border-radius: 8px;
 
     cursor: pointer;
-
     flex-shrink: 0;
 
     transition: 0.3s ease;
@@ -133,36 +128,49 @@ body {
 
 .menu-btn:hover {
     background: #0756a5;
-
     box-shadow: 0 0 10px #00d9ff;
 }
 
-.menu-btn span {
-    display: block;
+/* THREE VERTICAL DOTS */
 
-    width: 19px;
+.menu-btn .dots {
+    color: #00eaff;
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* THREE HORIZONTAL LINES */
+
+.menu-btn .lines {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-btn .lines span {
+    display: block;
+    width: 13px;
     height: 2px;
 
     background: #00eaff;
-
     border-radius: 5px;
 
     transition: 0.3s ease;
 }
 
+/* MENU ANIMATION */
 
-/* MENU BUTTON ANIMATION */
-
-.menu-btn.active span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
+.menu-btn.active .lines span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
 }
 
-.menu-btn.active span:nth-child(2) {
+.menu-btn.active .lines span:nth-child(2) {
     opacity: 0;
 }
 
-.menu-btn.active span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+.menu-btn.active .lines span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 
