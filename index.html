@@ -1,39 +1,229 @@
-```css
+`
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-.menu-panel {
-    position: fixed;
-    top: 75px;
-    left: 12px;
-    right: auto;
+    <title>MiniStars - Island Battle</title>
 
-    width: 230px;
-    background: rgba(2, 12, 50, 0.98);
-    border: 2px solid #00d9ff;
-    border-radius: 12px;
-    padding: 10px;
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
+<body>
 
-    z-index: 20;
+    <!-- TOP BAR -->
+    <header class="top-bar">
 
-    /* Hidden position */
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(-110%);
+        <!-- MENU BUTTON -->
+        <button class="menu-btn" id="menuBtn"
+                aria-label="Open menu"
+                aria-expanded="false">
+            <span>☰</span>
+        </button>
 
-    /* Smooth left-to-right animation */
-    transition:
-        transform 0.45s ease,
-        opacity 0.35s ease,
-        visibility 0.45s;
-}
+        <h2>MINISTARS</h2>
 
-.menu-panel.active {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
+    </header>
 
-```
+
+    <!-- MENU PANEL -->
+    <nav class="menu-panel" id="menuPanel">
+
+        <button onclick="showPage('home')">🏠 Home</button>
+
+        <button onclick="showPage('events')">🎉 Events</button>
+
+        <button onclick="showPage('news')">📰 News</button>
+
+        <button onclick="showPage('notice')">🔔 Notice</button>
+
+        <button onclick="showPage('updates')">🎮 Game Updates</button>
+
+        <button onclick="showPage('topup')">💎 Top Up</button>
+
+        <button onclick="showPage('terms')">📜 Terms & Policies</button>
+
+        <button onclick="showPage('help')">🎧 Help Center</button>
+
+        <button onclick="showPage('about')">ℹ️ About</button>
+
+    </nav>
+
+
+    <!-- HOME PAGE -->
+    <main>
+
+        <section id="home" class="page active">
+
+            <h1>Welcome to MiniStars!</h1>
+
+            <p>Welcome to the MiniStars Island Battle gaming world.</p>
+
+            <!-- FEATURED CHARACTERS -->
+            <div class="featured-section">
+
+                <h2>⭐ Featured Characters</h2>
+
+                <div class="character-gallery">
+
+                    <!-- Add your character images here -->
+                    <img src="character1.png" alt="Featured Character 1">
+
+                    <img src="character2.png" alt="Featured Character 2">
+
+                </div>
+
+            </div>
+
+            <!-- GAME BUNDLES -->
+            <h2 class="section-title">🔥 Featured Bundles</h2>
+
+            <div class="bundle-container">
+
+                <div class="bundle-card">
+                    <img src="bundle1.png" alt="Bundle 1">
+                    <h3>Bundle 1</h3>
+                </div>
+
+                <div class="bundle-card">
+                    <img src="bundle2.png" alt="Bundle 2">
+                    <h3>Bundle 2</h3>
+                </div>
+
+                <div class="bundle-card">
+                    <img src="bundle3.png" alt="Bundle 3">
+                    <h3>Bundle 3</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EVENTS PAGE -->
+        <section id="events" class="page">
+            <h1 class="section-title">🎉 Events</h1>
+            <p>Check out the latest MiniStars events!</p>
+        </section>
+
+
+        <!-- NEWS PAGE -->
+        <section id="news" class="page">
+            <h1 class="section-title">📰 Latest News</h1>
+            <p>Stay updated with MiniStars news.</p>
+        </section>
+
+
+        <!-- NOTICE PAGE -->
+        <section id="notice" class="page">
+            <h1 class="section-title">🔔 Notices</h1>
+            <p>Important announcements will appear here.</p>
+        </section>
+
+
+        <!-- GAME UPDATES PAGE -->
+        <section id="updates" class="page">
+            <h1 class="section-title">🎮 Game Updates</h1>
+            <p>Discover the newest game updates.</p>
+        </section>
+
+
+        <!-- TOP UP PAGE -->
+        <section id="topup" class="page">
+            <h1 class="section-title">💎 Top Up</h1>
+            <p>Welcome to MiniStars Top Up Center.</p>
+        </section>
+
+
+        <!-- TERMS PAGE -->
+        <section id="terms" class="page">
+            <h1 class="section-title">📜 Terms & Policies</h1>
+            <p>Read our terms and policies here.</p>
+        </section>
+
+
+        <!-- HELP PAGE -->
+        <section id="help" class="page">
+            <h1 class="section-title">🎧 Help Center</h1>
+            <p>Need help? Visit our support section.</p>
+        </section>
+
+
+        <!-- ABOUT PAGE -->
+        <section id="about" class="page">
+            <h1 class="section-title">ℹ️ About MiniStars</h1>
+            <p>Learn more about MiniStars Island Battle.</p>
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const menuPanel = document.getElementById("menuPanel");
+
+        // OPEN AND CLOSE MENU
+        menuBtn.addEventListener("click", function () {
+
+            menuPanel.classList.toggle("active");
+
+            const isOpen = menuPanel.classList.contains("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.setAttribute(
+                "aria-label",
+                isOpen ? "Close menu" : "Open menu"
+            );
+
+        });
+
+
+        // SWITCH WEBSITE PAGES
+        function showPage(pageId) {
+
+            document.querySelectorAll(".page").forEach(page => {
+                page.classList.remove("active");
+            });
+
+            const selectedPage = document.getElementById(pageId);
+
+            if (selectedPage) {
+                selectedPage.classList.add("active");
+            }
+
+            // CLOSE MENU
+            menuPanel.classList.remove("active");
+
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Open menu");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+
+        // CLOSE MENU WITH ESCAPE KEY
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                menuPanel.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.setAttribute("aria-label", "Open menu");
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
